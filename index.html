@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Room-by-Room Guide to Pre-Cleanup Sorting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --keep-color: #16a34a;
+            --donate-color: #f59e0b;
+            --recycle-color: #8b5cf6;
+            --discard-color: #6b7280;
+            --attic-color: #b45309;
+            --basement-color: #6b7280;
+            --garage-color: #2563eb;
+            --living-color: #8b5cf6;
+            --nc-green: #0f766e;
+            --light: #ffffff;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #f8fafc;
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, var(--primary) 100%);
+            color: white;
+            padding: 60px 40px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Philosophy Banner */
+        .philosophy-banner {
+            background: #eff6ff;
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+
+        /* Pile Guide */
+        .pile-section {
+            padding: 40px;
+            background: #f8fafc;
+            border-top: 1px solid var(--gray-light);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .pile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .pile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .pile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .keep-pile { border-left-color: var(--keep-color); }
+        .donate-pile { border-left-color: var(--donate-color); }
+        .recycle-pile { border-left-color: var(--recycle-color); }
+        .discard-pile { border-left-color: var(--discard-color); }
+
+        .pile-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .keep-pile .pile-icon { color: var(--keep-color); }
+        .donate-pile .pile-icon { color: var(--donate-color); }
+        .recycle-pile .pile-icon { color: var(--recycle-color); }
+        .discard-pile .pile-icon { color: var(--discard-color); }
+
+        .pile-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Room Grid */
+        .room-section {
+            padding: 40px;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .attic-card { border-left-color: var(--attic-color); }
+        .basement-card { border-left-color: var(--basement-color); }
+        .garage-card { border-left-color: var(--garage-color); }
+        .living-card { border-left-color: var(--living-color); }
+
+        .room-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .attic-card .room-icon { color: var(--attic-color); }
+        .basement-card .room-icon { color: var(--basement-color); }
+        .garage-card .room-icon { color: var(--garage-color); }
+        .living-card .room-icon { color: var(--living-color); }
+
+        .room-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .checklist li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+        }
+
+        .checklist li:before {
+            font-family: "Font Awesome 6 Free";
+            content: "\f00c";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .time-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* Decision Tree */
+        .decision-section {
+            padding: 40px;
+            background: #ecfdf5;
+        }
+
+        .decision-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .decision-node {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* NC Section */
+        .nc-section {
+            padding: 40px;
+            background: #fefce8;
+        }
+
+        .nc-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 6px solid var(--nc-green);
+            margin: 30px 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 40px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            text-align: center;
+        }
+
+        .resource-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .resource-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 28px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+
+        .resource-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            color: #1e40af;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        /* Minimal Animation */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .pulse-element {
+            animation: gentlePulse 4s infinite ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .pile-section, .room-section, .decision-section, .nc-section, .cta-section {
+                padding: 25px;
+            }
+            
+            .pile-grid, .room-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .resource-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h1>A Room-by-Room Guide to Pre-Cleanup Sorting</h1>
+            <p class="tagline">Attic • Basement • Garage • Living Spaces • Keep • Donate • Recycle • Discard</p>
+            <div style="background: rgba(255, 255, 255, 0.15); color: white; padding: 10px 20px; border-radius: 50px; display: inline-block; margin-top: 10px; font-size: 0.9rem;">
+                <i class="fas fa-tag"></i> Before the Truck Arrives: Your Role in a Successful Cleanout
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">30-50%</div>
+                <p style="color: var(--gray);">Time saved with pre-sorting</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">85%</div>
+                <p style="color: var(--gray);">Donation acceptance rate (prepared)</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20%</div>
+                <p style="color: var(--gray);">Average cost reduction</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <p style="color: var(--gray);">Core sorting categories</p>
+            </div>
+        </div>
+
+        <div class="philosophy-banner">
+            <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="font-size: 2.5rem;">
+                    <i class="fas fa-people-carry-box" style="color: var(--primary);"></i>
+                </div>
+                <div>
+                    <h3 style="color: var(--dark); margin-bottom: 10px;">📋 Professional junk removal teams handle heavy lifting, hauling, and disposal.</h3>
+                    <p style="color: var(--dark);">But the most efficient—and cost-effective—cleanouts begin before the crew arrives. Homeowners who pre-sort items into "keep," "donate," "recycle," and "discard" piles save time, reduce labor costs, and maximize diversion from landfills. This room-by-room guide provides actionable strategies for tackling attics, basements, garages, and living spaces with clarity and purpose.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="pile-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">The Four Piles: Your Sorting Framework</h2>
+            
+            <div class="pile-grid">
+                <div class="pile-card keep-pile">
+                    <div class="pile-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="pile-title">Keep</div>
+                    <p><strong>Items you use regularly + truly sentimental.</strong></p>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li style="padding: 5px 0;">✓ In-use furniture, decor</li>
+                        <li style="padding: 5px 0;">✓ Seasonal items (used past year)</li>
+                        <li style="padding: 5px 0;">✓ Family heirlooms</li>
+                        <li style="padding: 5px 0;">✓ Tools, equipment</li>
+                    </ul>
+                    <div style="margin-top: 20px; background: #dcfce7; padding: 12px; border-radius: 8px;">
+                        <strong>Limit:</strong> Be honest—do you really need three?
+                    </div>
+                </div>
+                
+                <div class="pile-card donate-pile">
+                    <div class="pile-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="pile-title">Donate</div>
+                    <p><strong>Clean, working, sellable condition.</strong></p>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li style="padding: 5px 0;">✓ Furniture (no rips/stains)</li>
+                        <li style="padding: 5px 0;">✓ Appliances (tested, ≤7 yrs)</li>
+                        <li style="padding: 5px 0;">✓ Clothing, linens</li>
+                        <li style="padding: 5px 0;">✓ Books, media, toys</li>
+                    </ul>
+                    <div style="margin-top: 20px; background: #fef3c7; padding: 12px; border-radius: 8px;">
+                        <strong>Call ahead:</strong> Confirm acceptance policies
+                    </div>
+                </div>
+                
+                <div class="pile-card recycle-pile">
+                    <div class="pile-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="pile-title">Recycle</div>
+                    <p><strong>Materials with established recovery markets.</strong></p>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li style="padding: 5px 0;">✓ Scrap metal (appliances, frames)</li>
+                        <li style="padding: 5px 0;">✓ Electronics (e-waste only)</li>
+                        <li style="padding: 5px 0;">✓ Mattresses (fee-based)</li>
+                        <li style="padding: 5px 0;">✓ Cardboard, paper</li>
+                    </ul>
+                    <div style="margin-top: 20px; background: #ede9fe; padding: 12px; border-radius: 8px;">
+                        <strong>Separate:</strong> Keep metal, e-waste, mattresses distinct
+                    </div>
+                </div>
+                
+                <div class="pile-card discard-pile">
+                    <div class="pile-icon">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                    <div class="pile-title">Discard</div>
+                    <p><strong>Landfill or waste-to-energy.</strong></p>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li style="padding: 5px 0;">✓ Broken, stained, unsalvageable</li>
+                        <li style="padding: 5px 0;">✓ Mixed debris, C&D waste</li>
+                        <li style="padding: 5px 0;">✓ Contaminated items</li>
+                        <li style="padding: 5px 0;">✓ Non-recyclable plastics</li>
+                    </ul>
+                    <div style="margin-top: 20px; background: #f3f4f6; padding: 12px; border-radius: 8px;">
+                        <strong>Goal:</strong> Minimize this pile
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="room-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Room-by-Room Strategy</h2>
+            
+            <div class="room-grid">
+                <div class="room-card attic-card">
+                    <div class="room-icon">
+                        <i class="fas fa-house-chimney"></i>
+                    </div>
+                    <div class="room-title">Attic</div>
+                    <p><strong>Seasonal, sentimental, forgotten.</strong> Usually low donation value; high recycling potential for metal, electronics.</p>
+                    <ul class="checklist">
+                        <li>Sort holiday decorations—keep favorites, donate excess</li>
+                        <li>Old luggage, suitcases (donate if functional)</li>
+                        <li>Vintage items: check value before donating</li>
+                        <li>Cardboard boxes: flatten, recycle</li>
+                        <li>Mothballed electronics: recycle (e-waste)</li>
+                    </ul>
+                    <div class="time-badge">⏳ Start here—least frequently accessed</div>
+                </div>
+                
+                <div class="room-card basement-card">
+                    <div class="room-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="room-title">Basement</div>
+                    <p><strong>Storage zone, workshop, laundry.</strong> Mix of usable items, hazardous materials, and large appliances.</p>
+                    <ul class="checklist">
+                        <li>Furniture: test sturdiness; donate if clean</li>
+                        <li>Paint, chemicals: HHW facility only—never discard</li>
+                        <li>Exercise equipment: working? donate. rusted? scrap metal</li>
+                        <li>Old tools: hand tools donate; power tools test</li>
+                        <li>Water heater, furnace: call for special pickup</li>
+                    </ul>
+                    <div class="time-badge">⚠️ HHW requires separate appointment</div>
+                </div>
+                
+                <div class="room-card garage-card">
+                    <div class="room-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="room-title">Garage</div>
+                    <p><strong>Sports, automotive, gardening.</strong> High volume of bulky, mixed materials.</p>
+                    <ul class="checklist">
+                        <li>Bikes, sports equipment: donate (Youth organizations)</li>
+                        <li>Automotive fluids: recycle at auto parts stores</li>
+                        <li>Lawn equipment: drain fuel; scrap metal</li>
+                        <li>Lumber, shelving: clean wood? donate; treated? landfill</li>
+                        <li>Propane tanks: exchange at hardware store</li>
+                    </ul>
+                    <div class="time-badge">🔧 Drain fluids before pickup</div>
+                </div>
+                
+                <div class="room-card living-card pulse-element">
+                    <div class="room-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <div class="room-title">Living Spaces</div>
+                    <p><strong>Furniture, electronics, decor.</strong> Highest donation potential—also highest contamination risk.</p>
+                    <ul class="checklist">
+                        <li>Sofas, chairs: vacuum; check for stains, tears</li>
+                        <li>TVs, electronics: test; working = donate; non-working = e-waste</li>
+                        <li>Rugs, curtains: professionally clean? else donate</li>
+                        <li>Books, media: libraries, schools, Goodwill</li>
+                        <li>Small appliances: test; include all parts</li>
+                    </ul>
+                    <div class="time-badge">✨ Clean items = 85% acceptance rate</div>
+                </div>
+            </div>
+        </main>
+
+        <section class="decision-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Quick Decision Tree</h2>
+            
+            <div class="decision-tree">
+                <div class="decision-node">
+                    <p style="font-weight: 700; margin-bottom: 10px;">❓ Have you used this in the last 12 months?</p>
+                    <p style="margin-left: 25px;">✅ YES → <strong>Keep pile</strong> (store properly)</p>
+                    <p style="margin-left: 25px;">❌ NO → Proceed to next question</p>
+                </div>
+                
+                <div class="decision-node">
+                    <p style="font-weight: 700; margin-bottom: 10px;">❓ Is it in good, clean, working condition?</p>
+                    <p style="margin-left: 25px;">✅ YES → <strong>Donate pile</strong> (clean, test, gather parts)</p>
+                    <p style="margin-left: 25px;">❌ NO → Proceed to next question</p>
+                </div>
+                
+                <div class="decision-node">
+                    <p style="font-weight: 700; margin-bottom: 10px;">❓ Is it made of recyclable material?</p>
+                    <p style="margin-left: 25px;">✅ YES → <strong>Recycle pile</strong> (metal, e-waste, mattresses)</p>
+                    <p style="margin-left: 25px;">❌ NO → <strong>Discard pile</strong> (landfill)</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px;">
+                <p><i class="fas fa-clock" style="color: var(--primary); margin-right: 10px;"></i> <strong>The 5-minute rule:</strong> If you can't decide within 5 minutes, it goes to "donate/recycle." Hesitation often means you don't truly need it.</p>
+            </div>
+        </section>
+
+        <section class="nc-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">🇺🇸 Raleigh & Wake County Resources</h2>
+            
+            <div class="nc-card">
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="font-size: 2rem;">
+                        <i class="fas fa-map-pin" style="color: var(--nc-green);"></i>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">Convenience Centers</h4>
+                        <ul style="margin-top: 10px; list-style: none; padding-left: 0;">
+                            <li style="padding: 8px 0;">✓ <strong>Electronics, scrap metal, yard waste:</strong> Free (residents)</li>
+                            <li style="padding: 8px 0;">✓ <strong>Mattresses:</strong> $10 fee</li>
+                            <li style="padding: 8px 0;">✓ <strong>HHW:</strong> Appointments required; paint, chemicals, oil</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>📍 North Raleigh:</strong> 930 Depoe Dr • <strong>📍 Wake Forest:</strong> 9024 Deponie Dr</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 10px;">🏠 Donation Pickup</h4>
+                    <p><strong>Habitat ReStore:</strong> Furniture, appliances, building materials (fee-based pickup)</p>
+                    <p><strong>Salvation Army:</strong> Clothing, furniture, household goods (free pickup in service area)</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 10px;">♻️ E-Waste</h4>
+                    <p><strong>Raleigh E-Cycle:</strong> 903-905 S. Person St • Sat 8am-12pm</p>
+                    <p><strong>Best Buy:</strong> Free drop-off, up to 3 items/day</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 40px; background: white;">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Pre-Cleanout Checklist</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div style="background: #f3f4f6; padding: 25px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">✅ 1 Week Before</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0;">☐ Walk through each room with notepad</li>
+                        <li style="padding: 8px 0;">☐ Identify large items for donation pickup</li>
+                        <li style="padding: 8px 0;">☐ Schedule HHW appointment if needed</li>
+                        <li style="padding: 8px 0;">☐ Gather boxes, markers, tape</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #f3f4f6; padding: 25px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">✅ 1 Day Before</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0;">☐ All sorting complete—four distinct piles</li>
+                        <li style="padding: 8px 0;">☐ Donations: bagged, boxed, labeled</li>
+                        <li style="padding: 8px 0;">☐ Electronics: data wiped, cords taped</li>
+                        <li style="padding: 8px 0;">☐ Clear access paths to items</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #fef2f2; border-radius: 12px;">
+                <p><i class="fas fa-exclamation-triangle" style="color: #dc2626; margin-right: 10px;"></i> <strong>Never mix hazardous waste (paint, chemicals, batteries) with regular discard piles.</strong> These require special handling and are prohibited from landfills.</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h3 style="color: var(--dark); margin-bottom: 15px;">You Sort, We Haul</h3>
+            <p style="color: var(--gray); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Pre-sorted cleanouts are faster, more affordable, and achieve higher diversion rates. Your effort before the crew arrives maximizes the value of professional junk removal—both for your wallet and the environment.
+            </p>
+            
+            <div class="resource-links">
+                <a href="https://junkahaulics.us/" class="resource-btn btn-primary">
+                    <i class="fas fa-hammer"></i> Demolition
+                </a>
+                <a href="https://maps.app.goo.gl/zGU1RHZfAuq2M2ocA" class="resource-btn">
+                    <i class="fas fa-map-marker-alt"></i> GMB
+                </a>
+                <a href="https://matrixdestinynet.github.io/Lifecycle-of-Common-Household-Items/" class="resource-btn">
+                    <i class="fab fa-github"></i> Github
+                </a>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px; font-size: 0.9rem; color: var(--gray);">
+                <i class="fas fa-lightbulb" style="color: var(--primary); margin-right: 8px;"></i>
+                <strong>Raleigh-area tip:</strong> Wake County's "Waste Wizard" app helps you identify proper disposal paths. Search any item to see if it belongs in donation, recycling, HHW, or landfill. Free download.
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Pre-Cleanout Sorting Guide | Wake County Solid Waste | Updated February 2026</p>
+            <p style="margin-top: 10px;">This information is for educational purposes. Acceptance policies vary; call ahead to confirm.</p>
+        </footer>
+    </div>
+</body>
+</html>
